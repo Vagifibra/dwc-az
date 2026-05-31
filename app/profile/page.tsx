@@ -1,7 +1,6 @@
-"use client";
 import { useState } from "react";
 import Link from "next/link";
-
+ 
 const MOCK_USER = {
   name: "Vagif İbrahimov",
   email: "vagif@markup.az",
@@ -10,43 +9,43 @@ const MOCK_USER = {
   joined: "28 May 2025",
   groups: ["Marketinq", "Startup", "AI"],
 };
-
+ 
 const MY_JOBS = [
   { id:"1", title:"Senior SMM Mütəxəssisi", company:"Markup Agency", status:"active", date:"25 May 2025" },
   { id:"2", title:"Marketing Manager", company:"Tech Startup", status:"pending", date:"20 May 2025" },
 ];
-
+ 
 const MY_EVENTS = [
   { id:"1", title:"Marketinq Meetup #12", date:"15 İyun 2025", location:"Impact Hub Bakı" },
   { id:"2", title:"AI Tools Masterclass", date:"6 İyul 2025", location:"Online" },
 ];
-
+ 
 type Tab = "profile" | "jobs" | "events";
-
+ 
 export default function ProfilePage() {
   const [tab, setTab] = useState<Tab>("profile");
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState(MOCK_USER);
   const [saved, setSaved] = useState(false);
-
+ 
   function set(k: string, v: string) { setForm(f => ({ ...f, [k]: v })); }
-
+ 
   function handleSave() {
     setSaved(true);
     setEditing(false);
     setTimeout(() => setSaved(false), 2000);
   }
-
+ 
   const STATUS_STYLE: Record<string, React.CSSProperties> = {
     active: { background:"rgba(17,153,142,0.1)", color:"#11998E" },
     pending: { background:"rgba(247,151,30,0.1)", color:"#F7971E" },
     rejected: { background:"rgba(252,70,107,0.08)", color:"#FC466B" },
   };
   const STATUS_LABEL: Record<string, string> = { active:"Aktiv", pending:"Gözləyir", rejected:"Rədd edildi" };
-
+ 
   return (
     <div style={{ minHeight:"100vh", background:"#F7F5F2", fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
-
+ 
       {/* NAV */}
       <nav style={{ position:"sticky", top:0, zIndex:100, background:"rgba(247,245,242,0.92)", backdropFilter:"blur(20px)", borderBottom:"1px solid rgba(26,26,46,0.08)", padding:"0 48px", display:"flex", alignItems:"center", justifyContent:"space-between", height:66 }}>
         <Link href="/" style={{ fontFamily:"'Fraunces',serif", fontSize:20, fontWeight:900, color:"#1A1A2E", letterSpacing:"-0.02em" }}>
@@ -59,9 +58,9 @@ export default function ProfilePage() {
           <Link href="/submit-job" style={{ ...navLinkStyle, background:"rgba(255,107,53,0.1)", color:"#FF6B35" }}>+ Elan Yerləşdir</Link>
         </div>
       </nav>
-
+ 
       <div style={{ maxWidth:1000, margin:"0 auto", padding:"48px 48px 80px" }}>
-
+ 
         {/* Profile Header */}
         <div style={headerCardStyle}>
           <div style={{ display:"flex", alignItems:"center", gap:20, flex:1 }}>
@@ -72,14 +71,14 @@ export default function ProfilePage() {
               <div style={{ fontSize:12, color:"rgba(26,26,46,0.35)", marginTop:4 }}>Community üzvü · {form.joined}-dən</div>
             </div>
           </div>
-          <div style={{ display:"flex", gap:8" }}>
+          <div style={{ display:"flex", gap:8 }}>
             {saved && <span style={{ fontSize:13, color:"#11998E", fontWeight:600, display:"flex", alignItems:"center", gap:5 }}>✓ Saxlandı</span>}
             <button style={editBtnStyle} onClick={() => editing ? handleSave() : setEditing(true)}>
               {editing ? "✓ Saxla" : "✏️ Redaktə et"}
             </button>
           </div>
         </div>
-
+ 
         {/* Groups */}
         <div style={{ display:"flex", gap:8, marginBottom:28, flexWrap:"wrap" }}>
           {form.groups.map(g => (
@@ -89,14 +88,14 @@ export default function ProfilePage() {
             + Qrupa qoşul
           </Link>
         </div>
-
+ 
         {/* Tabs */}
         <div style={{ display:"flex", gap:6, background:"rgba(26,26,46,0.06)", padding:4, borderRadius:12, marginBottom:24, width:"fit-content" }}>
           {[["profile","👤 Profil"],["jobs","💼 Elanlarım"],["events","🎯 Tədbirlərim"]].map(([v,l]) => (
             <button key={v} style={{ ...tabBtnStyle, ...(tab===v ? activeTabStyle : {}) }} onClick={()=>setTab(v as Tab)}>{l}</button>
           ))}
         </div>
-
+ 
         {/* Profile Tab */}
         {tab === "profile" && (
           <div style={cardStyle}>
@@ -127,7 +126,7 @@ export default function ProfilePage() {
             )}
           </div>
         )}
-
+ 
         {/* Jobs Tab */}
         {tab === "jobs" && (
           <div>
@@ -158,7 +157,7 @@ export default function ProfilePage() {
             )}
           </div>
         )}
-
+ 
         {/* Events Tab */}
         {tab === "events" && (
           <div>
@@ -189,11 +188,11 @@ export default function ProfilePage() {
     </div>
   );
 }
-
+ 
 function Field({ label, children }: { label:string; children:React.ReactNode }) {
   return <div style={{ display:"flex", flexDirection:"column", gap:6 }}><label style={{ fontSize:12, fontWeight:600, color:"rgba(26,26,46,0.55)" }}>{label}</label>{children}</div>;
 }
-
+ 
 const navLinkStyle: React.CSSProperties = { padding:"7px 12px", borderRadius:10, fontSize:13, fontWeight:600, color:"rgba(26,26,46,0.55)" };
 const headerCardStyle: React.CSSProperties = { background:"#fff", borderRadius:20, padding:"28px 32px", border:"1px solid rgba(26,26,46,0.07)", boxShadow:"0 2px 16px rgba(26,26,46,0.06)", marginBottom:20, display:"flex", alignItems:"center", justifyContent:"space-between", gap:20 };
 const avatarStyle: React.CSSProperties = { width:64, height:64, borderRadius:"50%", background:"linear-gradient(135deg,#FF6B35,#F7931E)", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontSize:24, fontWeight:900, flexShrink:0 };
